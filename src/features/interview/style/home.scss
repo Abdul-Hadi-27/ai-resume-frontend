@@ -5,6 +5,122 @@
   color: #eef0f5;
 }
 
+.home-toolbar {
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  .logout-action {
+    width: min(100%, 8rem);
+  }
+}
+
+.home-brand {
+  color: #e7e9ef;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    color: #f7a2bf;
+  }
+
+  &:focus-visible {
+    border-radius: 0.2rem;
+    outline: 2px solid #f51c6b;
+    outline-offset: 4px;
+  }
+}
+
+.loading-screen {
+  min-height: 100vh;
+  padding: 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(245, 28, 107, 0.12), transparent 48%),
+    #0c1016;
+  color: #eef0f5;
+  display: grid;
+  place-items: center;
+}
+
+.loading-card {
+  width: min(100%, 27rem);
+  padding: clamp(1.75rem, 6vw, 2.75rem);
+  border: 1px solid #292f3a;
+  border-radius: 1.15rem;
+  background: rgba(21, 26, 34, 0.92);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+  text-align: center;
+
+  h1 {
+    margin-top: 1.25rem;
+    color: #f0f1f5;
+    font-size: clamp(1.25rem, 5vw, 1.65rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.25;
+  }
+
+  p {
+    margin-top: 0.6rem;
+    color: #9299a8;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+}
+
+.loading-eyebrow {
+  color: #f74b84;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.loading-spinner {
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0 auto 1.15rem;
+  border: 1px solid rgba(245, 28, 107, 0.24);
+  border-radius: 1rem;
+  background: rgba(245, 28, 107, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+
+  span {
+    width: 0.35rem;
+    height: 0.8rem;
+    border-radius: 1rem;
+    background: #f74b84;
+    animation: ai-response-pulse 900ms ease-in-out infinite;
+  }
+
+  span:nth-child(2) {
+    animation-delay: 140ms;
+  }
+
+  span:nth-child(3) {
+    animation-delay: 280ms;
+  }
+}
+
+@keyframes ai-response-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleY(0.65);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
 .plan-builder {
   width: min(100%, 54.25rem);
   margin: 0 auto;
@@ -548,6 +664,10 @@
 @media (max-width: 480px) {
   .home {
     padding: 2rem 0.75rem;
+  }
+
+  .home-toolbar {
+    margin-bottom: 1.25rem;
   }
 
   .plan-intro {

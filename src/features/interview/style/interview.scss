@@ -32,6 +32,10 @@
   border-right: 1px solid #2b303a;
   display: flex;
   flex-direction: column;
+
+  > .logout-action {
+    margin-top: 1rem;
+  }
 }
 
 .interview-brand {
@@ -42,6 +46,17 @@
   color: #e7e9ef;
   font-size: 0.9rem;
   font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    color: #f7a2bf;
+  }
+
+  &:focus-visible {
+    border-radius: 0.2rem;
+    outline: 2px solid #f51c6b;
+    outline-offset: 4px;
+  }
 }
 
 .interview-brand-mark {

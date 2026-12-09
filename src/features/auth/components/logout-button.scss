@@ -1,0 +1,58 @@
+.logout-action {
+  min-width: 0;
+}
+
+.logout-button {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #343c4d;
+  border-radius: 0.55rem;
+  background: #191f28;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  color: #c1c5ce;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    color 150ms ease;
+
+  &:hover:not(:disabled) {
+    border-color: rgba(245, 28, 107, 0.45);
+    background: rgba(245, 28, 107, 0.1);
+    color: #f7a2bf;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #f51c6b;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+  }
+}
+
+.logout-error {
+  margin-top: 0.5rem;
+  color: #ff8585;
+  font-size: 0.7rem;
+  line-height: 1.45;
+}

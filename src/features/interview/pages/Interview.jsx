@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import "../style/interview.scss";
 import { useInterview } from "../hook/useInterview";
+import LogoutButton from "../../auth/components/LogoutButton";
 
 const sections = [
   { id: "technical", label: "Technical questions" },
@@ -52,12 +53,12 @@ const Interview = () => {
     <main className="interview-page">
       <section className="interview-workspace" aria-label="Interview results">
         <nav className="interview-sidebar" aria-label="Interview sections">
-          <div className="interview-brand">
+          <Link className="interview-brand" to="/">
             <span className="interview-brand-mark" aria-hidden="true">
               AI
             </span>
             <span>Interview prep</span>
-          </div>
+          </Link>
 
           <div className="interview-navigation">
             {sections.map((section) => (
@@ -93,6 +94,7 @@ const Interview = () => {
               </span>
             </div>
           )}
+          <LogoutButton />
         </nav>
 
         <section className="interview-content" aria-live="polite">

@@ -4,7 +4,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useInterview } from "../hook/useInterview";
 import "../style/home.scss";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
+import LogoutButton from "../../auth/components/LogoutButton";
 
 const Home = () => {
   const { loading, generateReport, getReports, reports } = useInterview();
@@ -30,16 +31,30 @@ useEffect(() => {
   };
   if (loading) {
     return (
-      <div className="loading-screen">
-        <div className="loading-spinner"></div>
-        <p>Generating your interview strategy...</p>
-      </div>
+      <main className="loading-screen">
+        <section className="loading-card" role="status" aria-live="polite">
+          <div className="loading-spinner" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+          <span className="loading-eyebrow">Interview prep</span>
+          <h1>Generating your AI response</h1>
+          <p>Our AI is preparing your personalized interview insights.</p>
+        </section>
+      </main>
     );
   }
 
   return (
     <main className="home">
       <section className="plan-builder" aria-labelledby="plan-heading">
+        <div className="home-toolbar">
+          <Link className="home-brand" to="/">
+            Interview prep
+          </Link>
+          <LogoutButton />
+        </div>
         <div className="plan-intro">
           <h1 id="plan-heading">
             Create Your Custom <span>Interview Plan</span>
