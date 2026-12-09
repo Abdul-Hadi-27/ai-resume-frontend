@@ -33,6 +33,7 @@ export const useInterview = () => {
       return response.interviewReport; // added
     } catch (error) {
       console.error("Error generating interview report:", error);
+      throw error;
     } finally {
       setLoading(false);
     }
@@ -83,6 +84,7 @@ export const useInterview = () => {
       return response;
     } catch (error) {
       console.error("Error generating resume PDF:", error);
+      throw error;
     } finally {
       setLoading(false);
     }

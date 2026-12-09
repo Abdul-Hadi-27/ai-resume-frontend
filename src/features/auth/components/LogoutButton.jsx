@@ -1,24 +1,27 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
+import { toast } from "react-toastify";
 import "./logout-button.scss";
 
 const LogoutButton = () => {
   const { handleLogout } = useAuth();
   const navigate = useNavigate();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const [error, setError] = useState("");
 
   const onLogout = async () => {
     if (isLoggingOut) return;
 
     setIsLoggingOut(true);
-    setError("");
     try {
-      await handleLogout();
+      await toast.promise(handleLogout(), {
+        pending: "Logging you out...",
+        success: "Logged out successfully.",
+        error: "Logout failed. Please try again.",
+      });
       navigate("/login", { replace: true });
     } catch {
-      setError("Logout failed. Please try again.");
+      return;
     } finally {
       setIsLoggingOut(false);
     }
@@ -37,11 +40,6 @@ const LogoutButton = () => {
         </svg>
         {isLoggingOut ? "Logging out..." : "Log out"}
       </button>
-      {error && (
-        <p className="logout-error" role="alert">
-          {error}
-        </p>
-      )}
     </div>
   );
 };

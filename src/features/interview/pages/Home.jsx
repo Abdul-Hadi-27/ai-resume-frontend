@@ -6,6 +6,7 @@ import { useInterview } from "../hook/useInterview";
 import "../style/home.scss";
 import { Link, useNavigate } from "react-router";
 import LogoutButton from "../../auth/components/LogoutButton";
+import { toast } from "react-toastify";
 
 const Home = () => {
   const { loading, generateReport, getReports, reports } = useInterview();
@@ -20,14 +21,24 @@ useEffect(() => {
   const resumeInputRef = useRef();
   const handleGenerateReport = async () => {
     const resumeFile = resumeInputRef.current.files[0];
-    const data = await generateReport({
-      jobDescription,
-      selfDescription,
-      resumeFile,
-    });
-    // console.log("Generated report:", data);
-    if (!data?._id) return; // stops navigation if generation failed
-    navigate(`/interview/${data._id}`);
+    try {
+      const data = await toast.promise(
+        generateReport({
+          jobDescription,
+          selfDescription,
+          resumeFile,
+        }),
+        {
+          pending: "Generating your interview strategy...",
+          success: "Your interview strategy is ready!",
+          error: "Couldn't generate your strategy. Please try again.",
+        },
+      );
+      if (!data?._id) return;
+      navigate(`/interview/${data._id}`);
+    } catch {
+      return;
+    }
   };
   if (loading) {
     return (

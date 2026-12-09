@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import "../style/interview.scss";
 import { useInterview } from "../hook/useInterview";
 import LogoutButton from "../../auth/components/LogoutButton";
+import { toast } from "react-toastify";
 
 const sections = [
   { id: "technical", label: "Technical questions" },
@@ -38,12 +39,21 @@ const Interview = () => {
     setIsGeneratingPdf(true);
     setPdfStatus("");
     try {
-      const pdf = await getResumePdf({ interviewReportId: interview._id });
+      const pdf = await toast.promise(
+        getResumePdf({ interviewReportId: interview._id }),
+        {
+          pending: "Creating your tailored resume...",
+          success: "Your tailored resume is ready and downloading.",
+          error: "We couldn't generate your resume. Please try again.",
+        },
+      );
       setPdfStatus(
         pdf
           ? "Your tailored resume is ready and downloading."
           : "We couldn't generate your resume. Please try again.",
       );
+    } catch {
+      setPdfStatus("We couldn't generate your resume. Please try again.");
     } finally {
       setIsGeneratingPdf(false);
     }

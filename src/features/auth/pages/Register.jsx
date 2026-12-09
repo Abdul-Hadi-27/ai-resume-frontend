@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
+import { toast } from "react-toastify";
+import "../auth.form.scss";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -13,19 +15,27 @@ const Register = () => {
 
   const handleSubmit = async(e) => {
     e.preventDefault();
-    await handleRegister({username,email,password});
-    navigate("/")
-    };
-      if (loading) {
+    try {
+      await toast.promise(handleRegister({ username, email, password }), {
+        pending: "Creating your account...",
+        success: "Account created successfully!",
+        error: "Registration failed. Please try again.",
+      });
+      navigate("/");
+    } catch {
+      return;
+    }
+  };
+  if (loading) {
     return (
-      <main>
+      <main className="auth-page">
         <h1>Loading...</h1>
       </main>
     );
   }
-  
+
   return (
-    <main>
+    <main className="auth-page">
       <div className="form-container">
         <h1>Register</h1>
         <form onSubmit={handleSubmit}>
@@ -61,8 +71,10 @@ const Register = () => {
           <button className="button primary-button">Register</button>
         </form>
         <p>
-          Already have an account?
-          <Link to="/login">Login</Link>
+          Already have an account? 
+          <Link to="/login" styles={{ textDecoration: "underline" }}> 
+             Login
+          </Link>
         </p>
       </div>
     </main>

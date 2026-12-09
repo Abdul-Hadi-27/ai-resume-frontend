@@ -2,11 +2,11 @@ import { Link, useNavigate } from "react-router";
 import "../auth.form.scss";
 import { useAuth } from "../hooks/useAuth";
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 const Login = () => {
   const { loading, handleLogin } = useAuth();
-  const navigate=useNavigate()
-
+  const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -14,20 +14,28 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    await handleLogin({ email, password });
-    navigate('/')
+    try {
+      await toast.promise(handleLogin({ email, password }), {
+        pending: "Signing you in...",
+        success: "Logged in successfully!",
+        error: "Login failed. Please check your details and try again.",
+      });
+      navigate("/");
+    } catch {
+      return;
+    }
   };
 
-    if (loading) {
-      return (
-        <main>
-          <h1>Loading...</h1>
-        </main>
-      );
-    }
+  if (loading) {
+    return (
+      <main className="auth-page">
+        <h1>Loading...</h1>
+      </main>
+    );
+  }
 
   return (
-    <main>
+    <main className="auth-page">
       <div className="form-container">
         <h1>Login</h1>
         <form onSubmit={handleSubmit}>
