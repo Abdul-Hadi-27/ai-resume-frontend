@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
@@ -6,6 +5,7 @@ import { toast } from "react-toastify";
 import "../auth.form.scss";
 
 const Register = () => {
+ 
   const navigate = useNavigate();
   const [username, setUsername] = useState("")
   const [email, setEmail] = useState("")
