@@ -37,7 +37,13 @@ const Register = () => {
   return (
     <main className="auth-page">
       <div className="form-container">
-        <h1>Register</h1>
+        <header className="auth-heading">
+          <h1>
+            Welcome to <span>AI Resume Generator</span>
+          </h1>
+          <p>Create an account and start preparing for your next opportunity.</p>
+        </header>
+        <h2>Register</h2>
         <form onSubmit={handleSubmit}>
           <div className="input-group">
             <label htmlFor="username">Username</label>

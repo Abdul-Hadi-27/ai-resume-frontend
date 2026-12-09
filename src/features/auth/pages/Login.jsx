@@ -37,7 +37,13 @@ const Login = () => {
   return (
     <main className="auth-page">
       <div className="form-container">
-        <h1>Login</h1>
+        <header className="auth-heading">
+          <h1>
+            Welcome to <span>AI Resume Generator</span>
+          </h1>
+          <p>Sign in to continue building your next opportunity.</p>
+        </header>
+        <h2>Login</h2>
         <form onSubmit={handleSubmit}>
           <div className="input-group">
             <label htmlFor="email">Email</label>

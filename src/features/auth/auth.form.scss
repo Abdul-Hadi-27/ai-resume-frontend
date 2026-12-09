@@ -20,7 +20,7 @@
     flex-direction: column;
     gap: 1.25rem;
 
-    h1 {
+    h2 {
       font-size: clamp(1.5rem, 5vw, 1.9rem);
       line-height: 1.2;
     }
@@ -28,6 +28,28 @@
     p {
       font-size: 0.9rem;
       line-height: 1.5;
+    }
+  }
+
+  .auth-heading {
+    h1 {
+      max-width: 22rem;
+      font-size: clamp(1.35rem, 5vw, 1.8rem);
+      font-weight: 750;
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    h1 span {
+      color: #f14a79;
+    }
+
+    p {
+      margin-top: 0.55rem;
+      color: #a4a9b5;
+      font-size: 0.88rem;
+      line-height: 1.55;
     }
   }
 
